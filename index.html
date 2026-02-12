@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Sarah ❤️</title>
+  <style>
+    body {
+      text-align: center;
+      font-family: Arial, sans-serif;
+      background-color: #ffe6f0;
+      margin-top: 100px;
+    }
+
+    h1 {
+      font-size: 3em;
+      color: #d63384;
+    }
+
+    .buttons {
+      margin-top: 40px;
+      position: relative;
+    }
+
+    button {
+      font-size: 1.5em;
+      padding: 15px 30px;
+      margin: 20px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    #yesBtn {
+      background-color: #ff4d6d;
+      color: white;
+    }
+
+    #noBtn {
+      background-color: #999;
+      color: white;
+      position: absolute;
+    }
+
+    #message {
+      font-size: 2em;
+      margin-top: 30px;
+      color: #d63384;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>Sarah, will you be my Valentine? 💘</h1>
+
+  <div class="buttons">
+    <button id="yesBtn">Yes 💖</button>
+    <button id="noBtn">No 😢</button>
+  </div>
+
+  <div id="message"></div>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const message = document.getElementById("message");
+
+    const responses = [
+      "Are you sure? 🥺",
+      "Really sure?? 😢",
+      "Think again 😭",
+      "I'll bring snacks...",
+      "What if I get you flowers? 🌹",
+      "Dog will be sad 🐶",
+      "Last chance 😩",
+      "Okay this is getting awkward..."
+    ];
+
+    let clickCount = 0;
+
+    noBtn.addEventListener("click", function() {
+      if (clickCount < responses.length) {
+        message.innerText = responses[clickCount];
+        clickCount++;
+      }
+
+      // Move the No button randomly
+      noBtn.style.top = Math.random() * 300 + "px";
+      noBtn.style.left = Math.random() * 300 + "px";
+
+      // Make Yes button slightly bigger
+      let currentSize = parseFloat(window.getComputedStyle(yesBtn).fontSize);
+      yesBtn.style.fontSize = (currentSize + 5) + "px";
+    });
+
+    yesBtn.addEventListener("click", function() {
+      document.body.innerHTML = `
+        <h1>YAYYYYY ❤️❤️❤️</h1>
+        <p style="font-size:2em;">Best decision ever 😌</p>
+      `;
+    });
+  </script>
+
+</body>
+</html>
